@@ -89,7 +89,7 @@ body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; bac
 
 <div class="header">
   <button class="hamburger" onclick="toggleSidebar()">☰</button>
-  <h1 style="font-size:20px;font-weight:700;">工作台 <span style="font-size:11px;font-weight:400;opacity:0.7;">v8</span></h1>
+  <h1 style="font-size:20px;font-weight:700;">工作台 <span style="font-size:11px;font-weight:400;opacity:0.7;">v9</span></h1>
 </div>
 <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
@@ -104,6 +104,7 @@ body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; bac
   </nav>
   <div class="sidebar-section">运营</div>
   <nav class="sidebar-nav">
+    <button class="tab" data-tab="analysis" onclick="switchTab('analysis')">📈 周度复盘</button>
     <button class="tab" data-tab="guide" onclick="switchTab('guide')">📖 使用指南</button>
   </nav>
 </aside>
@@ -986,6 +987,39 @@ body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; bac
     </div>
   </div>
 
+  <div class="panel" id="panel-analysis">
+    <div class="section-title">📈 周度数据复盘 &amp; 策略调整</div>
+    <div class="sub-title">每周从小红书后台导出数据,由助手分析并更新策略</div>
+
+    <div class="guide-box" style="border-left:4px solid var(--primary);">
+      <h4>📋 本周状态：待提供数据</h4>
+      <p style="margin:8px 0;color:var(--text-sub);font-size:14px;">本周末请从小红书创作者后台导出本周笔记数据，发给助手进行分析。</p>
+      <div style="background:#f9f9f9;border-radius:8px;padding:12px;margin:8px 0;font-size:13px;">
+        <strong>操作步骤：</strong>
+        <ol style="padding-left:20px;margin-top:6px;">
+          <li>打开小红书创作者后台 → 笔记数据</li>
+          <li>选择本周时间范围,导出 CSV 或 Excel</li>
+          <li>把文件发给助手,助手会自动分析并更新此页面</li>
+        </ol>
+      </div>
+      <div style="background:#fff5f6;border-radius:8px;padding:12px;margin:8px 0;font-size:13px;color:var(--primary);">
+        <strong>📊 分析内容包含：</strong>
+        <ul style="padding-left:20px;margin-top:6px;">
+          <li>总曝光/点击/转化/GMV 核心指标</li>
+          <li>点击率 CTR 分析 &amp; 行业对标</li>
+          <li>TOP5 爆款笔记 vs 低效笔记对比</li>
+          <li>品类表现拆解(哪个类目最赚钱)</li>
+          <li>下周策略建议(选品方向/发布时间/价格带)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="guide-box">
+      <h4>📊 历史复盘记录</h4>
+      <p style="color:var(--text-sub);font-size:14px;">暂无历史数据。第一周复盘完成后,此处将显示每周对比趋势。</p>
+    </div>
+  </div>
+
   <div class="panel" id="panel-guide">
     <div class="section-title">使用指南</div>
     <div class="guide-box">
@@ -1008,6 +1042,15 @@ body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; bac
       <h4>📌 价格颜色</h4>
       <ol>
         <li>绿色≤20元 · 橙色21-50元 · 红色>50元</li>
+      </ol>
+    </div>
+    <div class="guide-box">
+      <h4>📌 每周数据复盘</h4>
+      <ol>
+        <li>每周末从小红书创作者后台导出本周笔记数据(CSV/Excel)</li>
+        <li>把数据文件发给助手,助手运行分析</li>
+        <li>工作台「周度复盘」Tab 查看分析结果和策略建议</li>
+        <li>根据策略调整下周选品方向、发布时间、价格带</li>
       </ol>
     </div>
     <div class="guide-box">
