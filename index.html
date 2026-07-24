@@ -207,6 +207,7 @@ body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
       <button class="tab" data-tab="weekly"><span class="tab-icon">🔥</span> 近一周爆款</button>
       <button class="tab" data-tab="monthly"><span class="tab-icon">📊</span> 近一月爆款</button>
       <button class="tab" data-tab="pool"><span class="tab-icon">📦</span> 选品池</button>
+      <button class="tab" data-tab="sourcing"><span class="tab-icon">🏭</span> 1688选品</button>
     </nav>
     <div class="sidebar-section">运营</div>
     <nav class="sidebar-nav">
@@ -243,6 +244,12 @@ body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
       <span class="pool-stat" id="pool-stat">-</span>
     </div>
     <div id="pool-list"></div>
+  </div>
+
+  <div class="panel" id="panel-sourcing">
+    <div class="section-title">🏭 1688一件代发选品</div>
+    <div class="sub-title">从今日爆款选5个,生成1688搜索关键词+店铺筛选标准,你手动搜索对接</div>
+    <div id="sourcing-content"></div>
   </div>
 
   <div class="panel" id="panel-analysis">
@@ -1955,6 +1962,36 @@ window.WORKBENCH_DATA = {
     return card;
   }
 
+  // ============ 渲染1688选品 ============
+  function renderSourcing(sourcing){
+    const el = $('#sourcing-content');
+    if(!sourcing || sourcing.status!=='ok' || !sourcing.items || sourcing.items.length===0){
+      el.innerHTML = '<div class="empty-state">🏭 1688选品清单尚未生成<br><small>采集后会自动生成5个选品方向</small></div>';
+      return;
+    }
+    const criteria = sourcing.criteria_summary||[];
+    let criteriaHtml = criteria.map(c=>'<li>'+esc(c)+'</li>').join('');
+    let html = '<div class="analysis-section"><h3>📋 店铺筛选标准（按此条件在1688筛选）</h3><ol class="advice-list">'+criteriaHtml+'</ol></div>';
+    html += '<div class="analysis-section"><h3>🎯 今日5个选品方向</h3>';
+    sourcing.items.forEach(function(item){
+      const profit = item.estimated_profit!=null ? '¥'+Math.round(item.estimated_profit) : '-';
+      const supply = item.estimated_supply_price!=null ? '¥'+Math.round(item.estimated_supply_price) : '-';
+      const sell = item.sell_price_ref!=null ? '¥'+Math.round(item.sell_price_ref) : '-';
+      html += '<div class="pool-card" style="margin-bottom:14px;">'+
+        '<div class="pool-info">'+
+          '<div class="pool-title">'+esc(item.original_title.slice(0,30))+'</div>'+
+          '<div class="pool-meta"><span class="cat" style="background:#fff0f2;color:#ff2442;padding:1px 6px;border-radius:4px;">'+esc(item.category)+'</span> <span style="color:#07c160">'+esc(item.return_risk)+'</span></div>'+
+          '<div class="pool-meta">售价参考 '+sell+' · 预估供货 '+supply+' · 预估利润 <span style="color:#07c160;font-weight:600">'+profit+'</span></div>'+
+          '<div class="pool-meta" style="font-size:13px;color:#333;">🔑 1688搜索关键词：<strong>'+esc(item.search_keyword)+'</strong></div>'+
+          '<div class="pool-meta" style="font-size:12px;">小红书热度 ❤️'+fmtNum(item.xhs_likes)+' ⭐'+fmtNum(item.xhs_collects)+' 🔥'+fmtNum(item.xhs_hot_score)+'</div>'+
+          '<div class="pool-actions"><a href="'+esc(item.search_url)+'" target="_blank" class="btn-copy" style="text-decoration:none;">🔍 去1688搜索</a></div>'+
+        '</div></div>';
+    });
+    html += '</div>';
+    html += '<div class="guide-box"><h4>⚠ 对接说明</h4><p>点击「去1688搜索」打开1688搜索页,按上方筛选标准选择店铺。优先选「实力商家」「源头工厂」「一件代发」标签的店铺,开店3年以上,退货包运费。</p></div>';
+    el.innerHTML = html;
+  }
+
   // ============ 渲染分析 ============
   function renderAnalysis(report){
     const el = $('#analysis-content');
@@ -2083,6 +2120,9 @@ window.WORKBENCH_DATA = {
 
     // 分析
     renderAnalysis(analysis);
+
+    // 1688选品
+    renderSourcing(data.sourcing);
 
     // 选品池
     renderPool(monthly.concat(weekly.filter(w=>!monthly.find(m=>m.feed_id===w.feed_id))));
