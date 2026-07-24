@@ -271,7 +271,7 @@ body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
       <h4>📌 选品池使用</h4>
       <ol>
         <li>「选品池」Tab 展示所有采集到的爆款</li>
-        <li>点「加入文案」标记为备选,点「不跟」排除</li>
+        <li>点��加入文案」标记为备选,点「不跟」排除</li>
         <li>用筛选按钮查看 待选/已加入/不跟</li>
       </ol>
     </div>
@@ -2424,7 +2424,32 @@ window.WORKBENCH_DATA = {
     const name = el.dataset.tab;
     const panel = $('#panel-'+name);
     if(panel) panel.classList.add('active');
+    // 手机端：点击Tab后自动收起侧边栏
+    if(window.innerWidth <= 768){
+      closeSidebar();
+    }
   }
+
+  // 侧边栏开关（手机端）
+  function toggleSidebar(){
+    const sb = $('.sidebar');
+    const ov = $('#overlay');
+    if(sb.classList.contains('open')){
+      sb.classList.remove('open');
+      if(ov) ov.classList.remove('show');
+    } else {
+      sb.classList.add('open');
+      if(ov) ov.classList.add('show');
+    }
+  }
+  function closeSidebar(){
+    const sb = $('.sidebar');
+    const ov = $('#overlay');
+    sb.classList.remove('open');
+    if(ov) ov.classList.remove('show');
+  }
+  window.toggleSidebar = toggleSidebar;
+  window.closeSidebar = closeSidebar;
 
   // ============ 启动 ============
   document.addEventListener('DOMContentLoaded', function(){
@@ -2433,7 +2458,7 @@ window.WORKBENCH_DATA = {
   });
 
   // 暴露给外部调试
-  window.WB = { render, switchTab, toast, Store };
+  window.WB = { render, switchTab, toast, Store, toggleSidebar, closeSidebar };
 })();
 
 </script>
