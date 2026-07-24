@@ -47,14 +47,14 @@ body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
 .panel { display:none; }
 .panel.active { display:block; }
 
-/* 移动端：侧边栏折叠为顶部Tab */
+/* 移动端：抽屉式侧边栏（50%覆盖 + 50%内容遮罩） */
 @media(max-width:768px) {
-  .layout { flex-direction:column; }
-  .sidebar { width:100%; height:auto; position:static; border-right:none; border-bottom:1px solid var(--border); padding:8px; overflow-x:auto; }
-  .sidebar-nav { flex-direction:row; overflow-x:auto; }
-  .tab { width:auto; flex-shrink:0; }
-  .sidebar-section { display:none; }
-  .content { max-width:100%; padding:14px; }
+  .layout { position:relative; }
+  .sidebar { position:fixed; left:0; top:60px; width:50%; height:calc(100vh - 60px); z-index:80; border-right:none; border-radius:0 16px 16px 0; box-shadow:4px 0 20px rgba(0,0,0,0.15); padding:20px 14px; }
+  .content { width:100%; max-width:100%; padding:14px; position:relative; }
+  .content::before { content:''; position:fixed; left:50%; top:60px; right:0; bottom:0; background:rgba(0,0,0,0.12); z-index:70; pointer-events:none; }
+  .sidebar-section { font-size:11px; padding:10px 12px 6px; }
+  .tab { font-size:15px; padding:16px 12px; }
 }
 
 /* 标题 */
