@@ -194,7 +194,7 @@ body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
 <body>
 <div class="header">
   <button class="hamburger" onclick="toggleSidebar()">☰</button>
-  <h1>工作台 <span style="font-size:11px;font-weight:400;opacity:0.7;">v6</span></h1>
+  <h1>工作台 <span style="font-size:11px;font-weight:400;opacity:0.7;">v7</span></h1>
 </div>
 <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
@@ -219,6 +219,7 @@ body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   <div class="panel active" id="panel-daily">
     <div class="section-title">今日上架文案（学生种草口语风，可直接复制）</div>
     <div id="copy-grid"></div>
+    <div id="copy-debug" style="font-size:12px;color:#888;padding:8px 0;"></div>
   </div>
 
   <div class="panel" id="panel-weekly">
@@ -2317,6 +2318,8 @@ window.WORKBENCH_DATA = {
 
     // 文案
     const cGrid = $('#copy-grid'); cGrid.innerHTML='';
+    const cDebug = $('#copy-debug');
+    if(cDebug) cDebug.textContent = '调试: copies数量='+(copies?copies.length:'undefined')+', weekly='+(weekly?weekly.length:0)+', monthly='+(monthly?monthly.length:0);
     if(copies.length===0){
       cGrid.innerHTML = '<div class="empty-state">📅 今日文案尚未生成<br><small>请先完成采集,再运行 copywriter.py</small></div>';
     } else {
@@ -2453,8 +2456,15 @@ window.WORKBENCH_DATA = {
 
   // ============ 启动 ============
   document.addEventListener('DOMContentLoaded', function(){
-    render();
-    bindEvents();
+    try {
+      render();
+      bindEvents();
+    } catch(err) {
+      const dbg = document.createElement('div');
+      dbg.style.cssText = 'background:#fff3f5;color:#e01e3a;padding:12px;margin:12px;border:1px solid #ff2442;border-radius:8px;font-size:13px;word-break:break-all;';
+      dbg.innerHTML = '<strong>页面启动出错:</strong><br>' + String(err && err.message) + '<br>' + String(err && err.stack).substring(0,400);
+      document.body.appendChild(dbg);
+    }
   });
 
   // 暴露给外部调试
